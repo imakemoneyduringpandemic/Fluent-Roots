@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fluent Roots - Speech Therapy Bangalore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(180deg, #4A90E2, #357ABD);
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      left: -270px;
+      top: 0;
+      padding: 20px 10px;
+      transition: left 0.4s ease;
+      z-index: 1000;
+      box-shadow: 3px 0 10px rgba(0,0,0,0.3);
+    }
+    .sidebar.active { left: 0; }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li { margin: 18px 0; }
+    .sidebar ul li a {
+      color: #f1f1f1;
+      text-decoration: none;
+      font-size: 1.2em;
+      display: block;
+      padding: 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .sidebar ul li a:hover {
+      background: #50C878;
+      color: #fff;
+      padding-left: 18px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      width: 35px;
+      height: 28px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+    .hamburger span {
+      display: block;
+      height: 4px;
+      background: #333;
+      margin: 6px 0;
+      border-radius: 2px;
+      transition: 0.4s;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(7px, 7px);
+      background: #fff;
+    }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+      background: #fff;
+    }
+
+    /* Main */
+    .main {
+      margin-left: 0;
+      transition: margin-left 0.4s ease;
+    }
+    .main.shift { margin-left: 260px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #4A90E2, #50C878);
+      color: #fff;
+      padding: 120px 40px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 4em;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    .hero h2 {
+      font-size: 2em;
+      margin-top: 15px;
+      font-weight: 500;
+      color: #f0f0f0;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 25px auto;
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+    .cta-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 30px;
+      background: #fff;
+      color: #4A90E2;
+      font-weight: 600;
+      font-size: 1.2em;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .cta-button:hover { background: #50C878; color: #fff; }
+
+    /* Sections */
+    section {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      font-size: 3em;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #4A90E2;
+      font-weight: 700;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      padding: 25px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      font-size: 1.6em;
+      margin-bottom: 12px;
+      color: #50C878;
+    }
+    .card p {
+      font-size: 1.05em;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    /* Contact */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .contact-form input, .contact-form textarea {
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: 'Poppins', sans-serif;
+    }
+    .contact-form button {
+      padding: 14px;
+      background: #4A90E2;
+      color: #fff;
+      font-size: 1.2em;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover { background: #50C878; }
+
+    /* Footer */
+    footer {
+      background: #357ABD;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger -->
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Fluent Roots</h2>
+    <ul>
+      <li><a href="#home" onclick="closeMenu()">🏠 Home</a></li>
+      <li><a href="#services" onclick="closeMenu()">🛠 Services</a></li>
+      <li><a href="#about" onclick="closeMenu()">ℹ️ About Us</a></li>
+      <li><a href="#testimonials" onclick="closeMenu()">💬 Testimonials</a></li>
+      <li><a href="#contact" onclick="closeMenu()">📞 Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main" id="main">
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>🌱 Fluent Roots</h1>
+        <h2>Growing Confidence, Word by Word</h2>
+        <p>Bangalore’s trusted one-to-one speech therapy center, dedicated to unlocking clear communication in every individual. 
+           With expert therapists, personalized plans, and compassionate care—we empower children and adults to express themselves with confidence.</p>
+        <a href="#contact" class="cta-button">Book a Session</a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2>🌟 Our Expert Services</h2>
+      <div class="services">
+        <div class="card"><h3>Child Speech Therapy</h3><p>Helping children overcome speech delays, pronunciation challenges, and language development needs with playful, science-backed techniques.</p></div>
+        <div class="card"><h3>Adult Speech Therapy</h3><p>Personalized sessions for voice clarity, accent modification, and post-stroke recovery to boost professional and social communication.</p></div>
+        <div class="card"><h3>Fluency & Stuttering Support</h3><p>Evidence-based techniques to reduce stammering, improve fluency, and build confidence for smoother conversations.</p></div>
+        <div class="card"><h3>One-to-One Home Sessions</h3><p>Therapy delivered at your doorstep, ensuring comfort, consistency, and focused guidance for faster progress.</p></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>🌍 About Fluent Roots</h2>
+      <div class="card">
+        <p><strong>Mission:</strong> To transform communication challenges into strengths with expert-led, compassionate therapy. We believe speech is not just words—it’s confidence and connection.</p>
+        <p><strong>Vision:</strong> To be Bangalore’s most trusted speech therapy center, helping individuals of all ages find their voice and thrive.</p>
+        <p><strong>Approach:</strong> Fully customized therapy plans built on empathy, patience, and evidence-based practices. Every client’s journey is unique—and so is our care.</p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <h2>💬 Testimonials</h2>
+      <div class="services">
+        <div class="card"><p>"Fluent Roots has been a blessing for my son. He now speaks with clarity and confidence. The home sessions are so convenient!" — <em>Priya</em></p></div>
+        <div class="card"><p>"After my stroke, I struggled to speak again. Fluent Roots gave me my voice back with patience and care." — <em>Rajesh</em></p></div>
+        <div class="card"><p>"As a professional, I needed voice clarity and accent training. Fluent Roots delivered beyond expectations!" — <em>Anita</em></p></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>📞 Get in Touch</h2>
+      <div class="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="4" placeholder="Your Message"></textarea>
+        <button onclick="sendMessage()">Send Message</button>
+        <p id="response"></p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Fluent Roots - Speech Therapy Center, Bangalore | Designed with ❤️</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('active');
+      document.querySelector('.hamburger').classList.toggle('active');
+      document.getElementById('main').classList.toggle('shift');
+    }
+    function closeMenu() {
+      document.getElementById('sidebar').classList.remove('active');
+      document.querySelector('.hamburger').classList.remove('active');
+      document.getElementById('main').classList.remove('shift');
+    }
+    function sendMessage() {
+      document.getElementById("response").innerText = "✅ Thank you! We’ll get back to you soon.";
+    }
+  </script>
+</body>
+</html>
